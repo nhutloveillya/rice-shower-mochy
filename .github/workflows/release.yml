@@ -1,0 +1,142 @@
+name: Release Mochy Module
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate module manifest and assets
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+
+          mod_dir = "rice-shower"
+          manifest_path = os.path.join(mod_dir, "manifest.json")
+
+          if not os.path.isfile(manifest_path):
+              sys.exit(f"Missing {manifest_path}")
+
+          manifest_bytes = os.path.getsize(manifest_path)
+          if manifest_bytes >= 256 * 1024:
+              sys.exit(f"manifest.json is {manifest_bytes} bytes (limit is < 256 KB)")
+
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          for required in ("id", "name", "version"):
+              if not manifest.get(required):
+                  sys.exit(f"manifest.json missing required field: {required}")
+
+          version = str(manifest["version"]).strip()
+          tag = f"v{version}"
+
+          ref_type = os.environ.get("GITHUB_REF_TYPE", "")
+          ref_name = os.environ.get("GITHUB_REF_NAME", "")
+          if ref_type == "tag" and ref_name != tag:
+              sys.exit(
+                  f"Tag mismatch: pushed tag '{ref_name}' != manifest version tag '{tag}'. "
+                  f"Bump 'version' in {manifest_path} first."
+              )
+
+          # Verify case-sensitive local paths referenced by manifest.json
+          def check_path(rel_path, where):
+              if rel_path.startswith(("http://", "https://", "{")):
+                  return
+              if ".." in rel_path.split("/"):
+                  sys.exit(f"Forbidden parent path '{rel_path}' at {where}")
+              cur = mod_dir
+              for part in rel_path.split("/"):
+                  entries = os.listdir(cur)
+                  if part not in entries:
+                      sys.exit(f"Missing or wrong-case asset '{rel_path}' (failed at '{part}') at {where}")
+                  cur = os.path.join(cur, part)
+
+          def walk(obj, where="root"):
+              if isinstance(obj, dict):
+                  for k in ("icon", "banner", "image", "shader", "regular", "bold"):
+                      v = obj.get(k)
+                      if isinstance(v, str) and ("/" in v or v.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif", ".ttf", ".otf", ".agsl", ".sksl"))):
+                          check_path(v, f"{where}.{k}")
+                  if isinstance(obj.get("art"), list):
+                      for i, v in enumerate(obj["art"]):
+                          if isinstance(v, str):
+                              check_path(v, f"{where}.art[{i}]")
+                  for k, v in obj.items():
+                      walk(v, f"{where}.{k}")
+              elif isinstance(obj, list):
+                  for i, v in enumerate(obj):
+                      walk(v, f"{where}[{i}]")
+
+          walk(manifest)
+
+          # Verify Mochy zip limits: <= 200 files, <= 24 MB/file, <= 48 MB total
+          file_count = 0
+          total_bytes = 0
+          for root, dirs, files in os.walk(mod_dir):
+              dirs[:] = [d for d in dirs if not d.startswith(".") and d != "__MACOSX"]
+              for fn in files:
+                  if fn.startswith("."):
+                      continue
+                  fp = os.path.join(root, fn)
+                  sz = os.path.getsize(fp)
+                  if sz > 24 * 1024 * 1024:
+                      sys.exit(f"File exceeds 24 MB limit: {fp} ({sz} bytes)")
+                  file_count += 1
+                  total_bytes += sz
+
+          if file_count > 200:
+              sys.exit(f"Too many files: {file_count} (limit is 200)")
+          if total_bytes > 48 * 1024 * 1024:
+              sys.exit(f"Module exceeds 48 MB total limit: {total_bytes} bytes")
+
+          print(f"Validated {manifest['id']} {tag}: {file_count} files, {total_bytes / 1024 / 1024:.2f} MB, manifest {manifest_bytes} bytes")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version}\n")
+              out.write(f"tag={tag}\n")
+              out.write(f"name={manifest['name']}\n")
+          PY
+
+      - name: Package mochyymodule zip
+        run: |
+          mkdir -p build
+          rm -f build/rice-shower.mochyymodule.zip
+          (cd rice-shower && zip -q -X -r ../build/rice-shower.mochyymodule.zip . -x ".*" "*/.*" "__MACOSX/*")
+          python3 - <<'PY'
+          import sys
+          import zipfile
+
+          zpath = "build/rice-shower.mochyymodule.zip"
+          with zipfile.ZipFile(zpath, "r") as zf:
+              names = zf.namelist()
+              if "manifest.json" not in names[:200]:
+                  sys.exit("manifest.json must be at zip root within the first 200 entries")
+              if any(".." in n.split("/") for n in names):
+                  sys.exit("Zip contains forbidden '..' path segment")
+              print(f"Zip OK: {zpath} ({len(names)} entries)")
+          PY
+          ls -lh build/rice-shower.mochyymodule.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.name }} (${{ steps.meta.outputs.tag }})
+          files: build/rice-shower.mochyymodule.zip
+          draft: false
+          prerelease: false
+          generate_release_notes: true
