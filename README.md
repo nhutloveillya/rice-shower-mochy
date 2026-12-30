@@ -33,13 +33,14 @@ Custom **appearance/look module** cho **Mochy Music**, lấy cảm hứng từ *
 
 ---
 
-## 3. Thay đổi chính ở v1.5.0
+## 3. Thay đổi chính ở v1.6.0
 
-- **Khung thông tin bài hát kiểu cửa sổ Windows Terminal (`images/term_info.png`)**:
-  - Gom tên bài hát, nghệ sĩ, định dạng (`{codec}`), thông số file (`{bits}bit · {khz}kHz` hoặc `{khz}kHz · {kbps}kbps`), chất lượng (`{quality}`), `{size}`/`{album}` và nút **`UMAZING` / `UMAZED`** vào chung 1 cửa sổ terminal `>_ TRACK_INFO.EXE` có thanh tiêu đề Windows xanh → hồng, 3 nút `[_] [□] [×]` và sao pixel lấp lánh.
-  - Phần **tên bài hát** chiếm trọn chiều rộng terminal với cỡ chữ lớn (`22sp` bold + bóng hồng nổi bật) kèm dấu nhắc `>`.
-- **Đưa mini player về lại như cũ** (`height: 60`, `side: 16`, `padding: 8`, nền gradient `#F21D2442 → #F2131830`, nút `m_play/pause/next` `38×38`) và gỡ shader thừa `rice_mini_win.agsl` vì Mochy không cho chỉnh bo góc của mini player.
-- Kế thừa từ v1.4.0 & v1.3.0: góc vuông hoàn toàn (`corners: "square"`, `corner: 0`), hiệu ứng & icon lấp lánh (bỏ quét trắng), điều khiển retro WMP/Winamp pixel art, 12 sticker lớn không cắt ảnh, 1 giao diện player duy nhất (`midnight-rose`) và workflow tự động release khi push lên `main`.
+- **Bìa bài hát cỡ lớn nổi bật trên Player**: tăng khung bìa (`cover_sticker_frame.png`) từ `82×82` → **`128×128 dp`** (`cover` **`111×111 dp`**), lớn hơn hẳn cả 2 sticker và đè nhẹ lên góc dưới trái của slideshow để làm nổi bật bài hát đang phát.
+- **Sửa lỗi không hiển thị thông số nhạc trong cửa sổ Windows Terminal (`term_info.png` `332×122 dp`)**: bỏ các `box` con quá chật (`height: 18, padding: 3` bị cắt chữ & chia đôi chiều rộng), thay bằng 2 dòng `text` toàn chiều rộng bên dưới nghệ sĩ:
+  - `{codec} · {khz} kHz · {kbps} kbps`
+  - `@lossless`: `{quality} · {bits} bit · {size} MB` / `!@lossless`: `{quality} · {size} MB`
+- **Gọn hoá trang Lời bài hát (`lyricsPage`)**: bỏ hàng 4 nút (`Nguồn`, `Dịch`, `Đồng bộ`, `Sửa lời`) và tuỳ chọn `lyricsShowTools`; thêm nút menu 3 gạch vuông pixel ([`btn_menu.png`](rice-shower/images/btn_menu.png)) ở góc trên phải gọi `action: "otherMenu"` (menu tuỳ chọn bài hát & lời mặc định của Mochy) và mở rộng vùng lời bài hát lên `512 dp`.
+- Kế thừa từ v1.5.0 / v1.4.0 / v1.3.0: mini player cổ điển, góc vuông hoàn toàn, hiệu ứng lấp lánh, nút `UMAZING` / `UMAZED`, điều khiển retro WMP/Winamp pixel art, 12 sticker không cắt ảnh, 1 giao diện player (`midnight-rose`) và workflow tự động release khi push lên `main`.
 
 ---
 
@@ -60,7 +61,7 @@ Custom **appearance/look module** cho **Mochy Music**, lấy cảm hứng từ *
 
 Repo đã có sẵn workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) tuân thủ quy chuẩn đóng gói của Mochy (`manifest.json` ở gốc zip và `< 256 KB`, tối đa 200 file, `<= 24 MB`/file, `<= 48 MB` tổng, tên file chứa `mochyymodule`, normal release không phải draft/prerelease):
 
-1. Cập nhật số `"version"` trong [`rice-shower/manifest.json`](rice-shower/manifest.json) (ví dụ `"1.5.0"`) khi muốn tạo tag phiên bản mới.
+1. Cập nhật số `"version"` trong [`rice-shower/manifest.json`](rice-shower/manifest.json) (ví dụ `"1.6.0"`) khi muốn tạo tag phiên bản mới.
 2. Đẩy code lên nhánh `main` (workflow sẽ **tự động chạy và tạo/cập nhật Release ngay khi push**):
    ```sh
    git add .
