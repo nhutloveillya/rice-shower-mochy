@@ -1,0 +1,66 @@
+// Rice Shower — Audio-reactive Y2K pixel halo & drifting rose/indigo diamond sparkles.
+// GPU guard compliant: bounded loop (6 iterations), no shader input, no preprocessor lines.
+uniform float2 size;
+uniform float time;
+uniform float level;
+uniform float bass;
+uniform float playing;
+uniform float density;
+uniform float r1; uniform float g1; uniform float b1; // primary blue (#384A86)
+uniform float r2; uniform float g2; uniform float b2; // accent rose (#CA3E6D)
+
+float4 over(float4 top, float4 bot) {
+    return top + bot * (1.0 - top.a);
+}
+
+float starDist(float2 p, float s) {
+    float2 q = abs(p);
+    return (q.x + q.y) - s + 0.55 * min(q.x, q.y);
+}
+
+half4 main(float2 p) {
+    float d = max(density, 1.0);
+    float2 c = size * 0.5;
+    float3 cBlue = float3(r1, g1, b1);
+    float3 cRose = float3(r2, g2, b2);
+    float act = 0.30 + 0.70 * playing;
+
+    // Soft breathing indigo-to-rose aura
+    float dist = length((p - c) * float2(0.82, 1.0)) / d;
+    float glow = exp(-(dist * dist) / (108.0 * 108.0)) * (0.18 + 0.28 * bass) * act;
+    float3 auraCol = mix(cBlue, cRose, 0.45 + 0.25 * sin(time * 0.45));
+    float4 o = float4(auraCol * glow, glow);
+
+    // Subtle quantized pixel ring pulse on beat
+    float t1 = fract(time * 0.42);
+    float t2 = fract(time * 0.42 + 0.5);
+    float ringR1 = 74.0 + 78.0 * t1;
+    float ringR2 = 74.0 + 78.0 * t2;
+    float e1 = (dist - ringR1) / 3.0;
+    float e2 = (dist - ringR2) / 3.0;
+    float w1 = exp(-(e1 * e1)) * (1.0 - t1) * (0.18 + 0.42 * bass) * act;
+    float w2 = exp(-(e2 * e2)) * (1.0 - t2) * (0.18 + 0.42 * bass) * act;
+    o = over(float4(cRose * w1, w1), o);
+    o = over(float4(mix(cBlue, float3(0.72, 0.77, 0.95), 0.5) * w2, w2), o);
+
+    // Faint Y2K pixel dots behind cover
+    float cell = 14.0 * d;
+    float2 gf = abs(fract(p / cell) - 0.5);
+    float dotMask = step(gf.x, 0.08) * step(gf.y, 0.08) * (1.0 - smoothstep(100.0, 220.0, dist));
+    float dotA = dotMask * 0.09 * act;
+    o = over(float4(float3(0.96, 0.72, 0.80) * dotA, dotA), o);
+
+    // Drifting pixel 4-point sparkles
+    for (int i = 0; i < 6; i++) {
+        float fi = float(i);
+        float life = fract(time * (0.09 + 0.018 * fi) + fi * 0.167);
+        float x = c.x + (fi - 2.5) * 52.0 * d + sin(time * 0.8 + fi * 1.9) * 16.0 * d;
+        float y = size.y - life * (size.y + 18.0 * d);
+        float s = (3.8 + 2.2 * (0.5 + 0.5 * sin(time * 3.1 + fi))) * d;
+        float fade = smoothstep(0.0, 0.16, life) * (1.0 - smoothstep(0.72, 1.0, life));
+        float a = (1.0 - smoothstep(-1.0, 1.0, starDist(p - float2(x, y), s))) * fade * (0.48 + 0.38 * level) * act;
+        float3 sc = mix(float3(0.96, 0.72, 0.80), float3(0.72, 0.77, 0.95), mod(fi, 2.0));
+        o = over(float4(sc * a, a), o);
+    }
+    return half4(half3(o.rgb), half(clamp(o.a, 0.0, 1.0)));
+}

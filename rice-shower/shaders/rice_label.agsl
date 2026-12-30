@@ -1,0 +1,19 @@
+// Rice Shower — Gentle Y2K holographic sheen sweeping across section header ribbons.
+uniform float2 size;
+uniform float time;
+uniform float density;
+uniform float r1; uniform float g1; uniform float b1;
+
+half4 main(float2 p) {
+    float2 uv = p / max(size, float2(1.0));
+    float sweep = fract(time * 0.24) * 1.8 - 0.4;
+    float diag = uv.x + (uv.y - 0.5) * 0.28;
+    float db = (diag - sweep) / 0.09;
+    float band = exp(-(db * db)) * step(0.001, time);
+    // Clip slightly inside the outer neo-brutalist border
+    float d = max(density, 1.0);
+    float m = step(4.0 * d, p.x) * step(p.x, size.x - 10.0 * d) * step(4.0 * d, p.y) * step(p.y, size.y - 10.0 * d);
+    float3 c = mix(float3(0.97, 0.95, 0.98), float3(r1, g1, b1), 0.35);
+    float a = band * 0.22 * m;
+    return half4(half3(c * a), half(a));
+}

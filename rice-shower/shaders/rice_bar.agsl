@@ -1,0 +1,81 @@
+// Rice Shower — Neo-Brutalist Y2K pixel-key nav bar shell.
+// Crisp solid outline, hard offset shadow, glossy top rim, raised key wells per tab.
+uniform float2 size;
+uniform float density;
+uniform float time;
+uniform float tabs;
+uniform float br; uniform float bg; uniform float bb; // body surface (#1D2442)
+uniform float ir; uniform float ig; uniform float ib; // ink outline/shadow (#12162A)
+uniform float pr; uniform float pg; uniform float pb; // primary blue (#384A86)
+uniform float ar; uniform float ag; uniform float ab; // accent rose (#CA3E6D)
+
+float sdBox(float2 p, float2 b, float r) {
+    float2 q = abs(p) - b + r;
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+half4 main(float2 p) {
+    float d = max(density, 1.0);
+    float W = size.x;
+    float H = size.y;
+    float so = 3.5 * d;
+    float2 bc = float2((W - so) * 0.5, (H - so) * 0.5);
+    float2 bh = bc;
+
+    float3 body = float3(br, bg, bb);
+    float3 ink = float3(ir, ig, ib);
+    float3 cBlue = float3(pr, pg, pb);
+    float3 cRose = float3(ar, ag, ab);
+
+    // Sweeping Y2K gradient border with gentle moving gloss sheen
+    float3 rim = mix(cBlue, cRose, smoothstep(0.1, 0.9, p.x / max(W, 1.0)));
+    float sheenX = fract(time * 0.18) * 1.5 - 0.25;
+    float sx = (p.x / max(W, 1.0) - sheenX) / 0.09;
+    float sheen = exp(-(sx * sx)) * step(0.001, time);
+    rim = mix(rim, float3(0.97, 0.95, 0.98), 0.45 * sheen);
+
+    float R = min(16.0 * d, bh.y);
+    float dSh = sdBox(p - bc - float2(so, so), bh, R);
+    float dBd = sdBox(p - bc, bh, R);
+    float aSh = 1.0 - smoothstep(-0.6, 0.6, dSh);
+    float aBd = 1.0 - smoothstep(-0.6, 0.6, dBd);
+
+    float3 col = body;
+    // Tiny scrolling pixel dot matrix across bar surface
+    float cell = 8.0 * d;
+    float2 gf = abs(fract((p + float2(time * 6.0 * d, 0.0)) / cell) - 0.5);
+    float pxDot = step(gf.x, 0.11) * step(gf.y, 0.11);
+    col = mix(col, float3(0.72, 0.77, 0.95), pxDot * 0.08);
+
+    // Crisp outer rim stroke
+    float edge = smoothstep(-3.0 * d - 0.6, -3.0 * d + 0.6, dBd);
+    col = mix(col, rim, edge);
+
+    // Subtle Y2K glossy top highlight inside the border
+    float topBand = step(p.y, 11.0 * d) * (1.0 - edge);
+    col = mix(col, float3(0.97, 0.95, 0.98), topBand * 0.08);
+
+    // One recessed neo-brutalist key well per tab
+    float n = max(tabs, 1.0);
+    float pad = 7.0 * d;
+    float slot = (W - so - 2.0 * pad) / n;
+    float2 hs = float2(slot * 0.5 - 5.0 * d, bh.y - 8.0 * d);
+    float kr = 9.0 * d;
+    for (int i = 0; i < 6; i++) {
+        if (float(i) >= n) break;
+        float2 kc = float2(pad + (float(i) + 0.5) * slot, bc.y - 0.5 * d);
+        float dKSh = sdBox(p - kc - float2(0.0, 2.0 * d), hs, kr);
+        float aKSh = 1.0 - smoothstep(-0.6, 0.6, dKSh);
+        col = mix(col, ink, aKSh * 0.85);
+        float dK = sdBox(p - kc, hs, kr);
+        float aK = 1.0 - smoothstep(-0.6, 0.6, dK);
+        float3 kFill = float3(0.15, 0.19, 0.34);
+        col = mix(col, kFill, aK);
+        float kEdge = smoothstep(-1.6 * d - 0.5, -1.6 * d + 0.5, dK) * aK;
+        col = mix(col, float3(0.72, 0.77, 0.95), kEdge * 0.32);
+    }
+
+    float3 outCol = mix(ink, col, aBd);
+    float outA = max(aBd, aSh * 0.92);
+    return half4(half3(outCol * outA), half(outA));
+}
