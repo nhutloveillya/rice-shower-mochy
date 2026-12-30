@@ -1,19 +1,34 @@
-// Rice Shower — Gentle Y2K holographic sheen sweeping across section header ribbons.
+// Rice Shower — Twinkling pixel sparkles on section header ribbons (replaces white sweep).
 uniform float2 size;
 uniform float time;
 uniform float density;
 uniform float r1; uniform float g1; uniform float b1;
 
+float starDist(float2 p, float s) {
+    float2 q = abs(p);
+    return (q.x + q.y) - s + 0.58 * min(q.x, q.y);
+}
+
 half4 main(float2 p) {
-    float2 uv = p / max(size, float2(1.0));
-    float sweep = fract(time * 0.24) * 1.8 - 0.4;
-    float diag = uv.x + (uv.y - 0.5) * 0.28;
-    float db = (diag - sweep) / 0.09;
-    float band = exp(-(db * db)) * step(0.001, time);
-    // Clip slightly inside the outer neo-brutalist border
     float d = max(density, 1.0);
-    float m = step(4.0 * d, p.x) * step(p.x, size.x - 10.0 * d) * step(4.0 * d, p.y) * step(p.y, size.y - 10.0 * d);
-    float3 c = mix(float3(0.97, 0.95, 0.98), float3(r1, g1, b1), 0.35);
-    float a = band * 0.22 * m;
-    return half4(half3(c * a), half(a));
+    float m = step(4.0 * d, p.x) * step(p.x, size.x - 8.0 * d) * step(3.0 * d, p.y) * step(p.y, size.y - 6.0 * d);
+    float3 cTint = float3(r1, g1, b1);
+    float3 cWhite = float3(0.969, 0.953, 0.980);
+    float3 cPeri = float3(0.722, 0.773, 0.949);
+
+    float3 acc = float3(0.0);
+    float alpha = 0.0;
+    for (int i = 0; i < 6; i++) {
+        float fi = float(i);
+        float sx = size.x * (0.11 + fi * 0.155) + sin(time * 0.5 + fi * 2.1) * 4.0 * d;
+        float sy = size.y * (mod(fi, 2.0) < 0.5 ? 0.30 : 0.66);
+        float tw = 0.5 + 0.5 * sin(time * (2.6 + fi * 0.37) + fi * 1.9);
+        float blink = smoothstep(0.22, 0.95, tw);
+        float s = (2.8 + 3.0 * blink) * d;
+        float a = (1.0 - smoothstep(-0.6, 0.9, starDist(p - float2(sx, sy), s))) * blink * 0.85 * m;
+        float3 sc = mod(fi, 3.0) < 0.5 ? cWhite : (mod(fi, 3.0) < 1.5 ? cTint : cPeri);
+        acc = acc + sc * a;
+        alpha = max(alpha, a);
+    }
+    return half4(half3(clamp(acc, 0.0, 1.0)), half(clamp(alpha, 0.0, 1.0)));
 }

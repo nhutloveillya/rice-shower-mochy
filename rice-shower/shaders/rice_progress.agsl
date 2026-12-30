@@ -1,5 +1,5 @@
-// Rice Shower — Retro Windows Media Player / Winamp pixel-LED seek bar.
-// GPU guard compliant: no preprocessor lines, no dynamic loops, no shader inputs.
+// Rice Shower — Square Retro WMP / Winamp pixel-LED seek bar with twinkling sparkles.
+// Zero rounded/chamfered corners, zero white sweep. GPU guard compliant.
 uniform float2 size;
 uniform float density;
 uniform float time;
@@ -7,32 +7,37 @@ uniform float progress;
 uniform float level;
 uniform float bass;
 uniform float playing;
-uniform float r1; uniform float g1; uniform float b1; // chassis/primary blue (#384A86)
+uniform float r1; uniform float g1; uniform float b1; // primary blue (#384A86)
 uniform float r2; uniform float g2; uniform float b2; // active LED rose (#CA3E6D)
 
 float4 over(float4 top, float4 bot) {
     return top + bot * (1.0 - top.a);
 }
 
+float starDist(float2 p, float s) {
+    float2 q = abs(p);
+    return (q.x + q.y) - s + 0.58 * min(q.x, q.y);
+}
+
 half4 main(float2 p) {
     float d = max(density, 1.0);
     float W = size.x;
     float H = size.y;
-    float px = max(floor(d * 0.5 + 0.5), 1.0); // crisp pixel unit (~0.5dp)
+    float px = max(floor(d * 0.5 + 0.5), 1.0);
 
-    float3 ink = float3(0.071, 0.086, 0.165);       // #12162A
-    float3 shadowDark = float3(0.035, 0.047, 0.098);// #090C19
-    float3 lcdBg = float3(0.047, 0.063, 0.133);     // #0C1022
-    float3 cBlue = float3(r1, g1, b1);              // #384A86
-    float3 cRimHi = float3(0.42, 0.51, 0.78);       // metallic bevel highlight
-    float3 cRose = float3(r2, g2, b2);              // #CA3E6D
-    float3 cBlush = float3(0.961, 0.722, 0.800);    // #F5B8CC
-    float3 cWhite = float3(0.969, 0.953, 0.980);    // #F7F3FA
+    float3 ink = float3(0.071, 0.086, 0.165);        // #12162A
+    float3 shadowDark = float3(0.035, 0.047, 0.098); // #090C19
+    float3 lcdBg = float3(0.047, 0.063, 0.133);      // #0C1022
+    float3 cBlue = float3(r1, g1, b1);
+    float3 cRimHi = float3(0.45, 0.54, 0.80);
+    float3 cRose = float3(r2, g2, b2);
+    float3 cBlush = float3(0.961, 0.722, 0.800);
+    float3 cWhite = float3(0.969, 0.953, 0.980);
 
     float prog = clamp(progress, 0.0, 1.0);
 
-    // Outer track geometry (vertically centered, leaves room for chunky thumb)
-    float padX = 2.0 * d;
+    // 100% sharp square track geometry
+    float padX = 1.0 * d;
     float trackH = 14.0 * d;
     float tL = padX;
     float tR = W - padX;
@@ -41,13 +46,11 @@ half4 main(float2 p) {
 
     float4 o = float4(0.0);
 
-    // 1. Track outer pixel ink frame (with chamfered 1-step corners via SDF)
-    float inTrack = step(tL, p.x) * step(p.x, tR) * step(tT, p.y) * step(p.y, tB);
-    float cornerCut = step(tL + px, p.x) + step(p.x, tR - px) + step(tT + px, p.y) + step(p.y, tB - px);
-    float outerMask = inTrack * step(3.5, cornerCut);
+    // 1. Sharp square outer ink frame
+    float outerMask = step(tL, p.x) * step(p.x, tR) * step(tT, p.y) * step(p.y, tB);
     o = over(float4(ink * outerMask, outerMask), o);
 
-    // 2. 3D inset WMP/Winamp bevel inside the ink border
+    // 2. Crisp 3D inset WMP bevel
     float bevel = px * 2.0;
     float bL = tL + px;
     float bR = tR - px;
@@ -60,63 +63,46 @@ half4 main(float2 p) {
     float bevelA = inBevel * max(isTopLeft, isBotRight);
     o = over(float4(bevelCol * bevelA, bevelA), o);
 
-    // 3. Recessed LCD groove interior
+    // 3. Recessed LCD groove interior with scanlines
     float iL = bL + bevel;
     float iR = bR - bevel;
     float iT = bT + bevel;
     float iB = bB - bevel;
-    float innerW = max(iR - iL, 1.0);
     float inInner = step(iL, p.x) * step(p.x, iR) * step(iT, p.y) * step(p.y, iB);
-
-    // Faint horizontal CRT scanlines
     float scan = step(0.5, fract(p.y / (2.0 * px)));
     float3 bgCol = lcdBg + float3(0.015, 0.020, 0.040) * scan;
     o = over(float4(bgCol * inInner, inInner), o);
 
-    // 4. Segmented pixel-LED bar cells
-    float ledPadX = 2.0 * d;
-    float ledPadY = 2.0 * d;
-    float lL = iL + ledPadX;
-    float lR = iR - ledPadX;
-    float lT = iT + ledPadY;
-    float lB = iB - ledPadY;
+    // 4. Segmented square pixel-LED bar cells
+    float lL = iL + 2.0 * d;
+    float lR = iR - 2.0 * d;
+    float lT = iT + 2.0 * d;
+    float lB = iB - 2.0 * d;
     float ledW = max(lR - lL, 1.0);
-    float inLedY = step(lT, p.y) * step(p.y, lB);
-    float inLedX = step(lL, p.x) * step(p.x, lR);
     float cellW = 6.0 * d;
     float gapW = 1.6 * d;
     float lx = p.x - lL;
     float cellIdx = floor(lx / cellW);
     float cellFrac = lx - cellIdx * cellW;
-    float cellMask = inLedX * inLedY * step(cellFrac, cellW - gapW);
+    float cellMask = step(lL, p.x) * step(p.x, lR) * step(lT, p.y) * step(p.y, lB) * step(cellFrac, cellW - gapW);
 
     float cellNorm = clamp((cellIdx * cellW + (cellW - gapW) * 0.5) / ledW, 0.0, 1.0);
     float lit = step(cellNorm, prog) * step(0.004, prog);
 
-    // Unplayed stub LED color
     float3 offLed = mix(float3(0.10, 0.14, 0.26), cBlue * 0.55, 0.35);
-
-    // Played glowing LED gradient (deep rose -> rose magenta -> blush)
     float3 onLed = mix(cRose * 0.85, cBlush, pow(max(cellNorm, 0.001), 0.75));
-    // Classic Winamp top gloss pixel stripe inside each LED
-    float topGloss = step(p.y, lT + px * 1.6);
-    onLed = mix(onLed, cWhite, topGloss * 0.36);
+    float topRow = step(p.y, lT + px * 1.4);
+    onLed = mix(onLed, cWhite, topRow * 0.28);
 
-    // Gentle animated sheen sweeping across played LEDs when playing
-    float sweepX = fract(time * 0.38) * 1.3 - 0.15;
-    float sw = (cellNorm - sweepX) / 0.09;
-    float sheen = exp(-(sw * sw)) * playing * 0.35;
-    onLed = mix(onLed, cWhite, sheen);
-
-    // Subtle bass glint on the cell right behind the playhead
-    float headDist = abs(cellNorm - prog);
-    float headGlow = (1.0 - smoothstep(0.0, 0.045, headDist)) * (0.25 + 0.55 * bass) * playing;
-    onLed = mix(onLed, cWhite, headGlow * 0.45);
+    // Twinkling pixel sparkle shimmer across individual lit LED cells (no white sweep!)
+    float cellTwinkle = 0.5 + 0.5 * sin(time * (3.2 + mod(cellIdx, 5.0) * 0.7) + cellIdx * 2.13);
+    float glint = smoothstep(0.84, 0.99, cellTwinkle) * lit * (0.4 + 0.6 * playing);
+    onLed = mix(onLed, cWhite, glint * 0.62);
 
     float3 ledCol = mix(offLed, onLed, lit);
     o = over(float4(ledCol * cellMask, cellMask), o);
 
-    // 5. Chunky retro pixel-art slider thumb (WMP/Winamp beveled steel cap)
+    // 5. Sharp square WMP/Winamp beveled steel thumb
     float thumbW = 12.0 * d;
     float thumbH = 22.0 * d;
     float thumbX = mix(lL + thumbW * 0.35, lR - thumbW * 0.35, prog);
@@ -125,35 +111,38 @@ half4 main(float2 p) {
     float hT = (H - thumbH) * 0.5;
     float hB = hT + thumbH;
 
-    // Subtle pixel drop shadow to bottom-right of thumb
+    // Hard pixel drop shadow
     float shMask = step(hL + px, p.x) * step(p.x, hR + px) * step(hT + px, p.y) * step(p.y, hB + px);
-    o = over(float4(ink * shMask * 0.55, shMask * 0.55), o);
+    o = over(float4(ink * shMask * 0.58, shMask * 0.58), o);
 
-    // Thumb outer ink frame with chamfered corners
-    float inThumb = step(hL, p.x) * step(p.x, hR) * step(hT, p.y) * step(p.y, hB);
-    float tCut = step(hL + px, p.x) + step(p.x, hR - px) + step(hT + px, p.y) + step(p.y, hB - px);
-    float tOuter = inThumb * step(3.5, tCut);
+    // Square outer ink border
+    float tOuter = step(hL, p.x) * step(p.x, hR) * step(hT, p.y) * step(p.y, hB);
     o = over(float4(ink * tOuter, tOuter), o);
 
-    // Thumb inner raised face
+    // Raised beveled thumb face
     float fL = hL + px;
     float fR = hR - px;
     float fT = hT + px;
     float fB = hB - px;
     float inFace = step(fL, p.x) * step(p.x, fR) * step(fT, p.y) * step(p.y, fB);
     float3 faceCol = mix(cRimHi * 0.85, cBlue, clamp((p.y - fT) / max(fB - fT, 1.0), 0.0, 1.0));
-    // Raised 3D bevel highlight (top/left) & shadow (bottom/right)
     float fTL = max(step(p.y, fT + px * 1.5), step(p.x, fL + px * 1.5));
     float fBR = max(step(fB - px * 1.5, p.y), step(fR - px * 1.5, p.x));
-    faceCol = mix(faceCol, cWhite, fTL * 0.55);
-    faceCol = mix(faceCol, ink, fBR * 0.50);
+    faceCol = mix(faceCol, cWhite, fTL * 0.52);
+    faceCol = mix(faceCol, ink, fBR * 0.52);
 
-    // Glowing vertical rose-LED slit centered in the thumb
     float slit = step(abs(p.x - thumbX), px * 1.1) * step(fT + 3.0 * d, p.y) * step(p.y, fB - 3.0 * d);
     float3 slitCol = mix(cRose, cBlush, 0.4 + 0.4 * playing);
     faceCol = mix(faceCol, slitCol, slit);
-
     o = over(float4(faceCol * inFace, inFace), o);
+
+    // 6. Two crisp twinkling sparkles hovering around the playhead thumb
+    float tw1 = smoothstep(0.25, 0.95, 0.5 + 0.5 * sin(time * 4.2));
+    float tw2 = smoothstep(0.25, 0.95, 0.5 + 0.5 * sin(time * 3.5 + 2.2));
+    float s1 = (1.0 - smoothstep(-0.6, 0.8, starDist(p - float2(thumbX - 10.0 * d, H * 0.16), (2.2 + 1.8 * tw1 + bass * 1.0) * d))) * tw1;
+    float s2 = (1.0 - smoothstep(-0.6, 0.8, starDist(p - float2(thumbX + 10.0 * d, H * 0.84), (2.0 + 1.6 * tw2) * d))) * tw2;
+    o = over(float4(cWhite * s1, s1), o);
+    o = over(float4(cBlush * s2, s2), o);
 
     return half4(half3(o.rgb), half(clamp(o.a, 0.0, 1.0)));
 }

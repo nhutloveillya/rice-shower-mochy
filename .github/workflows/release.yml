@@ -2,12 +2,18 @@ name: Release Mochy Module
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-mochy-module
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -140,3 +146,4 @@ jobs:
           draft: false
           prerelease: false
           generate_release_notes: true
+          make_latest: "true"

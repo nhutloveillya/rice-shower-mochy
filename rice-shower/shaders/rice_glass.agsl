@@ -1,5 +1,5 @@
-// Rice Shower — Y2K indigo-rose tinted frosted glass shader for mini player, popups & buttons.
-// No time uniform so idle chrome never burns battery. Android 13+ native, GLES 3.0 on 10-12.
+// Rice Shower — Square frosted indigo-rose glass shader (no white diagonal sweep).
+// GPU guard compliant; no time uniform so idle chrome never burns battery.
 uniform shader content;
 uniform float2 size;
 uniform float margin;
@@ -8,25 +8,33 @@ uniform float density;
 layout(color) uniform half4 accent;
 layout(color) uniform half4 chrome;
 
+float starDist(float2 p, float s) {
+    float2 q = abs(p);
+    return (q.x + q.y) - s + 0.58 * min(q.x, q.y);
+}
+
 half4 main(float2 p) {
+    float d = max(density, 1.0);
     float2 uv = p / max(size, float2(1.0));
     float2 q = p + float2(margin);
     half4 bg = content.eval(q);
 
-    // Subtle Y2K glossy diagonal sheen across top third
-    float gloss = smoothstep(0.58, 0.04, uv.y) * 0.14;
-    // Soft twilight indigo tint with faint rose edge glow
     float3 indigoTint = float3(0.114, 0.141, 0.259); // #1D2442
     float3 roseRim = float3(0.792, 0.243, 0.427);    // #CA3E6D
     float3 periRim = float3(0.722, 0.773, 0.949);    // #B8C5F2
+    float3 cWhite = float3(0.969, 0.953, 0.980);
 
-    float3 col = mix(float3(bg.rgb), indigoTint, 0.44);
-    // Top specular highlight + inner rim
-    float topLine = smoothstep(0.06, 0.0, uv.y);
-    float sideRim = smoothstep(0.10, 0.0, min(uv.x, 1.0 - uv.x));
-    col = mix(col, mix(periRim, roseRim, uv.x), sideRim * 0.26);
-    col += gloss * float3(0.96, 0.94, 0.98);
-    col += topLine * 0.16 * float3(0.96, 0.72, 0.80);
+    float3 col = mix(float3(bg.rgb), indigoTint, 0.52);
+
+    // Crisp square pixel border rim (no glossy white wash)
+    float bdr = 1.5 * d;
+    float edge = max(max(step(p.x, bdr), step(size.x - bdr, p.x)), max(step(p.y, bdr), step(size.y - bdr, p.y)));
+    col = mix(col, mix(periRim, roseRim, uv.x), edge * 0.65);
+
+    // Tiny subtle static pixel corner sparkles
+    float st1 = 1.0 - smoothstep(-0.6, 0.8, starDist(p - float2(8.0 * d, 8.0 * d), 3.0 * d));
+    float st2 = 1.0 - smoothstep(-0.6, 0.8, starDist(p - float2(size.x - 8.0 * d, size.y - 8.0 * d), 3.0 * d));
+    col = mix(col, cWhite, max(st1, st2) * 0.35);
 
     return half4(half3(clamp(col, 0.0, 1.0)), 1.0);
 }

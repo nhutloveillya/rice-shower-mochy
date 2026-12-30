@@ -1,7 +1,7 @@
 {
   "id": "rice-shower",
   "name": "Rice Shower · Midnight Rose",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "Custom Theme",
   "category": "looks",
   "subcategory": "player",
@@ -10,7 +10,7 @@
     "y2k",
     "pixel"
   ],
-  "description": "Giao diện Mochy Music lấy cảm hứng từ Rice Shower (Uma Musume), kết hợp trình điều khiển retro Windows Media Player / Winamp pixel art, thanh tua LED AGSL, bộ sưu tập 12 sticker (kèm GIF máy nhạc động) không bị cắt ảnh, và 1 giao diện Player duy nhất gọn gàng.",
+  "description": "Giao diện Mochy Music lấy cảm hứng từ Rice Shower (Uma Musume): toàn bộ góc vuông sắc nét, trình điều khiển retro WMP/Winamp pixel art, hiệu ứng & icon lấp lánh (bỏ quét trắng), mini player kiểu cửa sổ Windows, nút UMAZING / UMAZED, và 12 sticker lớn hơn không bị cắt ảnh.",
   "icon": "icon.png",
   "banner": "banner.jpg",
   "font": {
@@ -22,7 +22,7 @@
     "dynamicTheme": "false",
     "pureBlack": "false",
     "accentColor": "#CA3E6D",
-    "thumbnailCornerRadius": "8",
+    "thumbnailCornerRadius": "0",
     "homeStyle": "MOCHYY",
     "playlistStyle": "CLASSIC",
     "lyricsMotionStyle": "MOTION",
@@ -31,7 +31,7 @@
     "elementBlur": "true"
   },
   "theme": {
-    "corners": "mochy",
+    "corners": "square",
     "outline": 2,
     "coverTint": false,
     "dropdown": "outlined",
@@ -51,8 +51,8 @@
         "inset": 3,
         "thumbWidth": 28,
         "thumbHeight": 22,
-        "corner": 8,
-        "thumbCorner": 6,
+        "corner": 0,
+        "thumbCorner": 0,
         "on": "$accent|#CA3E6D",
         "off": "#2A345C",
         "thumb": "#F7F3FA",
@@ -64,17 +64,17 @@
       "slider": {
         "track": 8,
         "trackHeld": 11,
-        "corner": 4,
+        "corner": 0,
         "on": "$accent|#CA3E6D",
         "off": "#2A345C",
         "thumbWidth": 18,
         "thumbHeight": 18,
-        "thumbCorner": 5,
+        "thumbCorner": 0,
         "thumb": "#F7F3FA"
       },
       "segments": {
         "height": 38,
-        "corner": 10,
+        "corner": 0,
         "inset": 3,
         "fill": "#131830",
         "pill": "$accent|#CA3E6D",
@@ -85,7 +85,7 @@
       },
       "chips": {
         "height": 34,
-        "corner": 8,
+        "corner": 0,
         "fill": "#1D2442",
         "fillOn": "$accent|#CA3E6D",
         "ink": "#B8C5F2",
@@ -94,17 +94,17 @@
         "borderColor": "#384A86"
       },
       "dialog": {
-        "corner": 16,
+        "corner": 0,
         "fill": "#1D2442",
         "ink": "#F7F3FA",
-        "buttonCorner": 8,
+        "buttonCorner": 0,
         "buttonFill": "$accent|#CA3E6D",
         "buttonInk": "#F7F3FA",
         "buttons": "even"
       }
     },
     "settings": {
-      "corner": 14,
+      "corner": 0,
       "gap": 10,
       "border": 2,
       "borderColor": "#384A86",
@@ -126,7 +126,7 @@
         "style": "tile",
         "tile": "#2A345C",
         "ink": "#F5B8CC",
-        "corner": 8
+        "corner": 0
       }
     }
   },
@@ -146,7 +146,7 @@
     "fallback": {
       "tint": "#DB1D2442",
       "rim": "#B8C5F2",
-      "sheen": 0.16
+      "sheen": 0
     }
   },
   "appBackground": {
@@ -191,12 +191,12 @@
     "soft": "#CCB8C5F2",
     "progressColor": "$accent|#CA3E6D",
     "trackColor": "#55384A86",
-    "corner": 14,
+    "corner": 0,
     "tail": false,
     "border": 2,
     "borderColor": "#384A86",
-    "coverShape": "rounded",
-    "coverCorner": 8,
+    "coverShape": "square",
+    "coverCorner": 0,
     "opacity": 0.96,
     "blur": 20,
     "fontSize": 14,
@@ -215,7 +215,7 @@
     ],
     "activeFill": "$accent|#CA3E6D",
     "ink": "#F7F3FA",
-    "corner": 14,
+    "corner": 0,
     "stroke": 2,
     "strokeColor": "#384A86",
     "size": 48,
@@ -227,8 +227,8 @@
     "rowSurface": "#26384A86",
     "ink": "#F7F3FA",
     "accent": "$accent|#CA3E6D",
-    "corner": 18,
-    "rowCorner": 10,
+    "corner": 0,
+    "rowCorner": 0,
     "dim": 0.62,
     "glass": 18,
     "stroke": 2,
@@ -1323,13 +1323,13 @@
         },
         {
           "type": "stack",
-          "height": 268,
+          "height": 304,
           "align": "center",
           "blocks": [
             {
               "type": "shader",
               "shader": "shaders/rice_stage.agsl",
-              "height": 268,
+              "height": 304,
               "uniforms": {
                 "r1": 0.2196,
                 "g1": 0.2902,
@@ -1341,39 +1341,8 @@
               "fallback": "#00000000"
             },
             {
-              "type": "image",
-              "image": "images/deco_star_pink.png",
-              "width": 16,
-              "height": 16,
-              "fit": "fit",
-              "x": 148,
-              "y": -116,
-              "animate": {
-                "keyframes": "starPulse",
-                "clock": "time",
-                "duration": 2600,
-                "repeat": "loop"
-              }
-            },
-            {
-              "type": "image",
-              "image": "images/deco_star_blue.png",
-              "width": 14,
-              "height": 14,
-              "fit": "fit",
-              "x": -150,
-              "y": 14,
-              "animate": {
-                "keyframes": "starPulse",
-                "clock": "time",
-                "duration": 3100,
-                "delay": 700,
-                "repeat": "loop"
-              }
-            },
-            {
               "type": "stack",
-              "height": 268,
+              "height": 304,
               "align": "center",
               "blocks": [
                 {
@@ -1382,7 +1351,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide0",
@@ -1398,7 +1367,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide1",
@@ -1414,7 +1383,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide2",
@@ -1430,7 +1399,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide3",
@@ -1446,7 +1415,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide4",
@@ -1462,7 +1431,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide5",
@@ -1478,7 +1447,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide6",
@@ -1494,7 +1463,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide7",
@@ -1510,7 +1479,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide8",
@@ -1526,7 +1495,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=auto",
                   "animate": {
                     "keyframes": "kslide9",
@@ -1540,7 +1509,7 @@
             },
             {
               "type": "stack",
-              "height": 268,
+              "height": 304,
               "align": "center",
               "blocks": [
                 {
@@ -1549,7 +1518,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=petals",
                   "on": {
                     "song": {
@@ -1572,7 +1541,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=lantern",
                   "on": {
                     "song": {
@@ -1595,7 +1564,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=umbrella",
                   "on": {
                     "song": {
@@ -1618,7 +1587,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=vampire",
                   "on": {
                     "song": {
@@ -1641,7 +1610,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=pumpkin",
                   "on": {
                     "song": {
@@ -1664,7 +1633,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=kimono",
                   "on": {
                     "song": {
@@ -1687,7 +1656,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=meadow",
                   "on": {
                     "song": {
@@ -1710,7 +1679,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=ribbon",
                   "on": {
                     "song": {
@@ -1733,7 +1702,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=plushie",
                   "on": {
                     "song": {
@@ -1756,7 +1725,7 @@
                   "width": 312,
                   "height": 194,
                   "fit": "fit",
-                  "y": -32,
+                  "y": -50,
                   "when": "artSlide=summer",
                   "on": {
                     "song": {
@@ -1776,11 +1745,74 @@
               ]
             },
             {
+              "type": "image",
+              "image": "images/deco_sparkle_white.png",
+              "width": 20,
+              "height": 20,
+              "fit": "fit",
+              "x": 148,
+              "y": -136,
+              "animate": {
+                "keyframes": "starPulse",
+                "clock": "time",
+                "duration": 2200,
+                "repeat": "loop"
+              }
+            },
+            {
+              "type": "image",
+              "image": "images/deco_sparkle_cluster.png",
+              "width": 26,
+              "height": 26,
+              "fit": "fit",
+              "x": -146,
+              "y": 24,
+              "animate": {
+                "keyframes": "starPulse",
+                "clock": "time",
+                "duration": 2800,
+                "delay": 500,
+                "repeat": "loop"
+              }
+            },
+            {
+              "type": "image",
+              "image": "images/deco_star_pink.png",
+              "width": 16,
+              "height": 16,
+              "fit": "fit",
+              "x": 54,
+              "y": 54,
+              "animate": {
+                "keyframes": "starPulse",
+                "clock": "time",
+                "duration": 1900,
+                "delay": 900,
+                "repeat": "loop"
+              }
+            },
+            {
+              "type": "image",
+              "image": "images/deco_star_blue.png",
+              "width": 14,
+              "height": 14,
+              "fit": "fit",
+              "x": -62,
+              "y": 56,
+              "animate": {
+                "keyframes": "starPulse",
+                "clock": "time",
+                "duration": 2400,
+                "delay": 1200,
+                "repeat": "loop"
+              }
+            },
+            {
               "type": "stack",
               "height": 100,
               "align": "center",
-              "x": -112,
-              "y": 78,
+              "x": -116,
+              "y": 98,
               "rotate": -4,
               "enter": {
                 "keyframes": "cardPop",
@@ -1803,41 +1835,41 @@
                 {
                   "type": "image",
                   "image": "images/cover_sticker_frame.png",
-                  "width": 84,
-                  "height": 84,
+                  "width": 82,
+                  "height": 82,
                   "fit": "fit"
                 },
                 {
                   "type": "cover",
-                  "width": 72,
-                  "height": 72,
-                  "shape": "rounded",
-                  "corner": 4,
+                  "width": 71,
+                  "height": 71,
+                  "shape": "square",
+                  "corner": 0,
                   "fit": "crop",
-                  "x": -1.7,
-                  "y": -1.7
+                  "x": -1.6,
+                  "y": -1.6
                 },
                 {
                   "type": "image",
                   "image": "images/washi_tape.png",
-                  "width": 42,
-                  "height": 15,
+                  "width": 40,
+                  "height": 14,
                   "fit": "fit",
                   "x": 0,
-                  "y": -39,
-                  "rotate": 5
+                  "y": -38,
+                  "rotate": 4
                 }
               ]
             },
             {
               "type": "image",
               "image": "images/rice_thumbsup.gif",
-              "width": 46,
-              "height": 46,
+              "width": 52,
+              "height": 52,
               "fit": "fit",
               "x": -130,
-              "y": -96,
-              "rotate": -8,
+              "y": -114,
+              "rotate": -6,
               "when": "@liked",
               "enter": {
                 "type": "zoom",
@@ -1851,398 +1883,398 @@
             },
             {
               "type": "stack",
-              "height": 268,
+              "height": 304,
               "align": "center",
               "blocks": [
                 {
                   "type": "image",
                   "image": "images/sticker_jukebox.gif",
-                  "width": 63,
-                  "height": 70,
+                  "width": 88,
+                  "height": 98,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 0,
                   "when": "extraSticker=jukebox",
                   "animate": {
                     "type": "float",
                     "speed": 0.55,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_chibi_shy.png",
-                  "width": 66,
-                  "height": 68,
+                  "width": 92,
+                  "height": 95,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": -2,
                   "when": "extraSticker=chibi_shy",
                   "animate": {
                     "type": "sway",
                     "speed": 0.65,
-                    "amount": 0.35
+                    "amount": 0.32
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_headpat_pixel.png",
-                  "width": 55,
-                  "height": 68,
+                  "width": 77,
+                  "height": 95,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 2,
                   "when": "extraSticker=headpat_pixel",
                   "animate": {
                     "type": "float",
                     "speed": 0.6,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_pixel_summer.png",
-                  "width": 47,
-                  "height": 68,
+                  "width": 66,
+                  "height": 96,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 2,
                   "when": "extraSticker=pixel_summer",
                   "animate": {
                     "type": "sway",
                     "speed": 0.6,
-                    "amount": 0.35
+                    "amount": 0.32
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_pixel.png",
-                  "width": 46,
-                  "height": 68,
+                  "width": 64,
+                  "height": 96,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": -2,
                   "when": "extraSticker=pixel",
                   "animate": {
                     "type": "float",
                     "speed": 0.6,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_chibi.png",
-                  "width": 38,
-                  "height": 69,
+                  "width": 53,
+                  "height": 96,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 2,
                   "when": "extraSticker=chibi",
                   "animate": {
                     "type": "sway",
                     "speed": 0.6,
-                    "amount": 0.35
+                    "amount": 0.32
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_pointing.png",
-                  "width": 48,
-                  "height": 68,
+                  "width": 67,
+                  "height": 96,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": -2,
                   "when": "extraSticker=pointing",
                   "animate": {
                     "type": "float",
                     "speed": 0.6,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_run.png",
-                  "width": 53,
-                  "height": 68,
+                  "width": 74,
+                  "height": 95,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 2,
                   "when": "extraSticker=run",
                   "animate": {
                     "type": "sway",
                     "speed": 0.7,
-                    "amount": 0.35
+                    "amount": 0.32
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_bread.png",
-                  "width": 53,
-                  "height": 67,
+                  "width": 74,
+                  "height": 94,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": -3,
                   "when": "extraSticker=bread",
                   "animate": {
                     "type": "sway",
                     "speed": 0.5,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_meadow.png",
-                  "width": 53,
-                  "height": 67,
+                  "width": 74,
+                  "height": 94,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 3,
                   "when": "extraSticker=meadow",
                   "animate": {
                     "type": "sway",
                     "speed": 0.5,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_headpat.png",
-                  "width": 53,
-                  "height": 67,
+                  "width": 74,
+                  "height": 94,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": -3,
                   "when": "extraSticker=headpat",
                   "animate": {
                     "type": "float",
                     "speed": 0.6,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_pumpkin.png",
-                  "width": 53,
-                  "height": 67,
+                  "width": 74,
+                  "height": 94,
                   "fit": "fit",
-                  "x": 0,
-                  "y": 90,
+                  "x": -8,
+                  "y": 94,
                   "rotate": 3,
                   "when": "extraSticker=pumpkin",
                   "animate": {
                     "type": "sway",
                     "speed": 0.55,
-                    "amount": 0.3
+                    "amount": 0.28
                   }
                 }
               ]
             },
             {
               "type": "stack",
-              "height": 268,
+              "height": 304,
               "align": "center",
               "blocks": [
                 {
                   "type": "image",
                   "image": "images/sticker_pixel.png",
-                  "width": 61,
-                  "height": 92,
+                  "width": 80,
+                  "height": 121,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 4,
                   "when": "sticker=pixel",
                   "animate": {
                     "type": "float",
                     "speed": 0.65,
-                    "amount": 0.5
+                    "amount": 0.45
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_headpat_pixel.png",
-                  "width": 74,
-                  "height": 92,
+                  "width": 92,
+                  "height": 114,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 3,
                   "when": "sticker=headpat_pixel",
                   "animate": {
                     "type": "float",
                     "speed": 0.65,
-                    "amount": 0.45
+                    "amount": 0.4
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_chibi_shy.png",
-                  "width": 80,
-                  "height": 82,
+                  "width": 93,
+                  "height": 96,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": -3,
                   "when": "sticker=chibi_shy",
                   "animate": {
                     "type": "sway",
                     "speed": 0.7,
-                    "amount": 0.5
+                    "amount": 0.45
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_jukebox.gif",
-                  "width": 81,
-                  "height": 90,
+                  "width": 94,
+                  "height": 105,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 2,
                   "when": "sticker=jukebox",
                   "animate": {
                     "type": "float",
                     "speed": 0.55,
-                    "amount": 0.35
+                    "amount": 0.3
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_pixel_summer.png",
-                  "width": 63,
-                  "height": 92,
+                  "width": 83,
+                  "height": 120,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 4,
                   "when": "sticker=pixel_summer",
                   "animate": {
                     "type": "sway",
                     "speed": 0.6,
-                    "amount": 0.45
+                    "amount": 0.4
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/sticker_chibi.png",
-                  "width": 51,
-                  "height": 93,
+                  "width": 67,
+                  "height": 122,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 4,
                   "when": "sticker=chibi",
                   "animate": {
                     "type": "sway",
                     "speed": 0.65,
-                    "amount": 0.5
-                  }
-                },
-                {
-                  "type": "image",
-                  "image": "images/sticker_pointing.png",
-                  "width": 65,
-                  "height": 93,
-                  "fit": "fit",
-                  "x": 114,
-                  "y": 76,
-                  "rotate": -3,
-                  "when": "sticker=pointing",
-                  "animate": {
-                    "type": "float",
-                    "speed": 0.7,
                     "amount": 0.45
                   }
                 },
                 {
                   "type": "image",
-                  "image": "images/sticker_run.png",
-                  "width": 71,
-                  "height": 91,
+                  "image": "images/sticker_pointing.png",
+                  "width": 86,
+                  "height": 122,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
+                  "rotate": -3,
+                  "when": "sticker=pointing",
+                  "animate": {
+                    "type": "float",
+                    "speed": 0.7,
+                    "amount": 0.4
+                  }
+                },
+                {
+                  "type": "image",
+                  "image": "images/sticker_run.png",
+                  "width": 90,
+                  "height": 117,
+                  "fit": "fit",
+                  "x": 112,
+                  "y": 82,
                   "rotate": 4,
                   "when": "sticker=run",
                   "animate": {
                     "type": "sway",
                     "speed": 0.8,
-                    "amount": 0.55
+                    "amount": 0.5
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_bread.png",
-                  "width": 71,
-                  "height": 90,
+                  "width": 88,
+                  "height": 113,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 5,
                   "when": "sticker=bread",
                   "animate": {
                     "type": "sway",
                     "speed": 0.5,
-                    "amount": 0.4
+                    "amount": 0.35
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_meadow.png",
-                  "width": 70,
-                  "height": 89,
+                  "width": 87,
+                  "height": 111,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 6,
                   "when": "sticker=meadow",
                   "animate": {
                     "type": "sway",
                     "speed": 0.5,
-                    "amount": 0.4
+                    "amount": 0.35
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_headpat.png",
-                  "width": 71,
-                  "height": 90,
+                  "width": 88,
+                  "height": 113,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 5,
                   "when": "sticker=headpat",
                   "animate": {
                     "type": "float",
                     "speed": 0.65,
-                    "amount": 0.4
+                    "amount": 0.35
                   }
                 },
                 {
                   "type": "image",
                   "image": "images/card_pumpkin.png",
-                  "width": 71,
-                  "height": 90,
+                  "width": 88,
+                  "height": 113,
                   "fit": "fit",
-                  "x": 114,
-                  "y": 76,
+                  "x": 112,
+                  "y": 82,
                   "rotate": 5,
                   "when": "sticker=pumpkin",
                   "animate": {
                     "type": "sway",
                     "speed": 0.55,
-                    "amount": 0.4
+                    "amount": 0.35
                   }
                 }
               ]
@@ -2250,8 +2282,8 @@
             {
               "type": "image",
               "image": "images/umazing_burst.png",
-              "width": 220,
-              "height": 220,
+              "width": 230,
+              "height": 230,
               "fit": "fit",
               "x": -400,
               "on": {
@@ -2265,11 +2297,11 @@
             {
               "type": "image",
               "image": "images/umazing_popup.png",
-              "width": 190,
-              "height": 163,
+              "width": 198,
+              "height": 170,
               "fit": "fit",
               "x": -400,
-              "y": -8,
+              "y": -10,
               "on": {
                 "like": {
                   "keyframes": "umazingPop",
@@ -2287,7 +2319,7 @@
         },
         {
           "type": "row",
-          "gap": 10,
+          "gap": 8,
           "blocks": [
             {
               "type": "column",
@@ -2330,7 +2362,7 @@
                   "type": "box",
                   "height": 19,
                   "padding": 3,
-                  "corner": 4,
+                  "corner": 0,
                   "align": "center",
                   "fill": "#EC0C1022",
                   "stroke": 1.5,
@@ -2351,8 +2383,8 @@
             },
             {
               "type": "box",
-              "width": 48,
-              "height": 48,
+              "width": 88,
+              "height": 40,
               "padding": 0,
               "corner": 0,
               "align": "center",
@@ -2363,17 +2395,17 @@
               "blocks": [
                 {
                   "type": "image",
-                  "image": "images/like_off.png",
-                  "width": 48,
-                  "height": 48,
+                  "image": "images/btn_umazing.png",
+                  "width": 88,
+                  "height": 40,
                   "fit": "fit",
                   "when": "!@liked"
                 },
                 {
                   "type": "image",
-                  "image": "images/like_on.png",
-                  "width": 48,
-                  "height": 48,
+                  "image": "images/btn_umazed.png",
+                  "width": 88,
+                  "height": 40,
                   "fit": "fit",
                   "when": "@liked"
                 }
@@ -2383,11 +2415,11 @@
         },
         {
           "type": "space",
-          "size": 6
+          "size": 5
         },
         {
           "type": "stack",
-          "height": 34,
+          "height": 32,
           "align": "center",
           "when": "vizStyle!=off",
           "blocks": [
@@ -2395,13 +2427,13 @@
               "type": "image",
               "image": "images/viz_frame.png",
               "width": 332,
-              "height": 34,
+              "height": 32,
               "fit": "fit"
             },
             {
               "type": "box",
               "width": 316,
-              "height": 26,
+              "height": 24,
               "padding": 2,
               "corner": 0,
               "align": "center",
@@ -2452,24 +2484,24 @@
         },
         {
           "type": "space",
-          "size": 6
+          "size": 5
         },
         {
           "type": "stack",
-          "height": 60,
+          "height": 56,
           "align": "center",
           "blocks": [
             {
               "type": "image",
               "image": "images/lyrics_box_slim.png",
               "width": 332,
-              "height": 60,
+              "height": 56,
               "fit": "fit"
             },
             {
               "type": "box",
               "width": 312,
-              "height": 52,
+              "height": 48,
               "padding": 6,
               "corner": 0,
               "gap": 0,
@@ -2488,7 +2520,7 @@
                   "active": "#F5B8CC",
                   "align": "start",
                   "lines": 2,
-                  "sweep": true
+                  "sweep": false
                 }
               ]
             }
@@ -2588,18 +2620,18 @@
         },
         {
           "type": "space",
-          "size": 6
+          "size": 5
         },
         {
           "type": "stack",
-          "height": 72,
+          "height": 68,
           "align": "center",
           "blocks": [
             {
               "type": "image",
               "image": "images/deck_wmp.png",
               "width": 332,
-              "height": 72,
+              "height": 68,
               "fit": "fit"
             },
             {
@@ -2762,18 +2794,18 @@
         },
         {
           "type": "space",
-          "size": 6
+          "size": 5
         },
         {
           "type": "stack",
-          "height": 54,
+          "height": 50,
           "align": "center",
           "blocks": [
             {
               "type": "image",
               "image": "images/dock_wmp.png",
               "width": 332,
-              "height": 54,
+              "height": 50,
               "fit": "fit"
             },
             {
@@ -2787,7 +2819,7 @@
                 {
                   "type": "box",
                   "width": 76,
-                  "height": 44,
+                  "height": 40,
                   "padding": 0,
                   "corner": 0,
                   "align": "center",
@@ -2797,7 +2829,7 @@
                       "type": "image",
                       "image": "images/dock_lyrics.png",
                       "width": 76,
-                      "height": 44,
+                      "height": 40,
                       "fit": "fit"
                     }
                   ]
@@ -2805,7 +2837,7 @@
                 {
                   "type": "box",
                   "width": 76,
-                  "height": 44,
+                  "height": 40,
                   "padding": 0,
                   "corner": 0,
                   "align": "center",
@@ -2815,7 +2847,7 @@
                       "type": "image",
                       "image": "images/dock_queue.png",
                       "width": 76,
-                      "height": 44,
+                      "height": 40,
                       "fit": "fit"
                     }
                   ]
@@ -2823,7 +2855,7 @@
                 {
                   "type": "box",
                   "width": 76,
-                  "height": 44,
+                  "height": 40,
                   "padding": 0,
                   "corner": 0,
                   "align": "center",
@@ -2833,7 +2865,7 @@
                       "type": "image",
                       "image": "images/dock_audio.png",
                       "width": 76,
-                      "height": 44,
+                      "height": 40,
                       "fit": "fit"
                     }
                   ]
@@ -2841,7 +2873,7 @@
                 {
                   "type": "box",
                   "width": 76,
-                  "height": 44,
+                  "height": 40,
                   "padding": 0,
                   "corner": 0,
                   "align": "center",
@@ -2851,7 +2883,7 @@
                       "type": "image",
                       "image": "images/dock_timer.png",
                       "width": 76,
-                      "height": 44,
+                      "height": 40,
                       "fit": "fit"
                     }
                   ]
@@ -2910,8 +2942,8 @@
                       "type": "cover",
                       "width": 72,
                       "height": 72,
-                      "shape": "rounded",
-                      "corner": 4,
+                      "shape": "square",
+                      "corner": 0,
                       "fit": "crop",
                       "x": -1.7,
                       "y": -1.7
@@ -3049,7 +3081,7 @@
                     "height": 50,
                     "fit": "crop",
                     "shape": "rounded",
-                    "corner": 8
+                    "corner": 0
                   },
                   {
                     "type": "column",
@@ -3091,7 +3123,7 @@
                 "height": 46,
                 "fit": "crop",
                 "shape": "rounded",
-                "corner": 8
+                "corner": 0
               },
               {
                 "type": "column",
@@ -3129,7 +3161,7 @@
                 "type": "box",
                 "height": 34,
                 "padding": 4,
-                "corner": 8,
+                "corner": 0,
                 "gap": 4,
                 "direction": "row",
                 "fill": "#EB1D2442",
@@ -3160,7 +3192,7 @@
                 "type": "box",
                 "height": 34,
                 "padding": 4,
-                "corner": 8,
+                "corner": 0,
                 "gap": 4,
                 "direction": "row",
                 "fill": "#EB1D2442",
@@ -3191,7 +3223,7 @@
                 "type": "box",
                 "height": 34,
                 "padding": 4,
-                "corner": 8,
+                "corner": 0,
                 "gap": 4,
                 "direction": "row",
                 "fill": "#EB1D2442",
@@ -3222,7 +3254,7 @@
                 "type": "box",
                 "height": 34,
                 "padding": 4,
-                "corner": 8,
+                "corner": 0,
                 "gap": 4,
                 "direction": "row",
                 "fill": "#EB1D2442",
@@ -3259,7 +3291,7 @@
             "type": "lyrics",
             "style": "mochy",
             "bleed": true,
-            "height": 466
+            "height": 470
           },
           {
             "type": "space",
@@ -3267,14 +3299,14 @@
           },
           {
             "type": "stack",
-            "height": 72,
+            "height": 68,
             "align": "center",
             "blocks": [
               {
                 "type": "image",
                 "image": "images/deck_wmp.png",
                 "width": 332,
-                "height": 72,
+                "height": 68,
                 "fit": "fit"
               },
               {
@@ -3622,8 +3654,8 @@
             "type": "cover",
             "width": 199,
             "height": 193,
-            "shape": "rounded",
-            "corner": 5,
+            "shape": "square",
+            "corner": 0,
             "fit": "crop",
             "top": true,
             "x": -2.3,
@@ -3760,7 +3792,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -3768,7 +3800,7 @@
               "source": "recent",
               "layout": "row",
               "limit": 12,
-              "corner": 8,
+              "corner": 0,
               "showMenu": false,
               "empty": "Chưa có bài hát nào được phát"
             }
@@ -3814,7 +3846,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -3822,7 +3854,7 @@
               "layout": "grid",
               "columns": 3,
               "limit": 3,
-              "corner": 8,
+              "corner": 0,
               "empty": "Ghim bài hát yêu thích tại đây"
             }
           ]
@@ -3867,7 +3899,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -3876,7 +3908,7 @@
               "layout": "list",
               "limit": 5,
               "numbers": true,
-              "corner": 8,
+              "corner": 0,
               "showMenu": true,
               "empty": "Hãy nghe vài bản nhạc trước nhé"
             }
@@ -3922,7 +3954,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -3930,7 +3962,7 @@
               "source": "liked",
               "layout": "row",
               "limit": 12,
-              "corner": 8,
+              "corner": 0,
               "showMenu": false,
               "empty": "Thả tim một bài hát để lưu vào đây"
             }
@@ -3976,7 +4008,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -4028,7 +4060,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -4036,7 +4068,7 @@
               "source": "library",
               "layout": "row",
               "limit": 12,
-              "corner": 8,
+              "corner": 0,
               "showMenu": false,
               "empty": "Chưa có album nào"
             }
@@ -4082,7 +4114,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -4091,7 +4123,7 @@
               "layout": "list",
               "limit": 4,
               "covers": true,
-              "corner": 8,
+              "corner": 0,
               "showCount": true,
               "showMenu": false,
               "empty": "Chưa có danh sách phát nào"
@@ -4138,7 +4170,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -4146,7 +4178,7 @@
               "source": "downloaded",
               "layout": "row",
               "limit": 12,
-              "corner": 8,
+              "corner": 0,
               "showMenu": false,
               "empty": "Chưa tải xuống bài hát nào"
             }
@@ -4436,7 +4468,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -4444,7 +4476,7 @@
               "layout": "grid",
               "columns": 3,
               "limit": 24,
-              "corner": 8,
+              "corner": 0,
               "empty": "Ghim bài hát để truy cập nhanh"
             }
           ]
@@ -4744,14 +4776,14 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
               "type": "playlists",
               "source": "library",
               "layout": "grid",
-              "corner": 8,
+              "corner": 0,
               "showMenu": true,
               "empty": "Chưa có danh sách phát"
             }
@@ -4763,14 +4795,14 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
               "type": "songs",
               "source": "library",
               "layout": "list",
-              "corner": 8,
+              "corner": 0,
               "showMenu": true,
               "empty": "Chưa có bài hát"
             }
@@ -4782,14 +4814,14 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
               "type": "albums",
               "source": "library",
               "layout": "grid",
-              "corner": 8,
+              "corner": 0,
               "empty": "Chưa có album"
             }
           ],
@@ -4800,14 +4832,14 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
               "type": "artists",
               "source": "library",
               "layout": "grid",
-              "corner": 8,
+              "corner": 0,
               "empty": "Chưa có nghệ sĩ"
             }
           ],
@@ -4872,7 +4904,7 @@
           "color": "#EC1D2442",
           "stroke": 2,
           "strokeColor": "#384A86",
-          "corner": 14,
+          "corner": 0,
           "padding": 12,
           "blocks": [
             {
@@ -4914,7 +4946,7 @@
           "type": "image",
           "image": "images/hero_home.png",
           "height": 220,
-          "corner": 12
+          "corner": 0
         },
         {
           "type": "space",
@@ -4976,7 +5008,7 @@
     ],
     "height": 68,
     "side": 18,
-    "corner": 16,
+    "corner": 0,
     "glass": false,
     "fill": "#1D2442",
     "labels": "never",
@@ -4986,7 +5018,7 @@
     "indicator": {
       "type": "pill",
       "color": "$accent|#CA3E6D",
-      "corner": 10
+      "corner": 0
     },
     "outline": false,
     "shadow": false,
@@ -5068,25 +5100,32 @@
     }
   },
   "mini": {
-    "height": 60,
-    "side": 16,
-    "padding": 8,
+    "height": 68,
+    "side": 12,
+    "padding": 6,
     "align": "start",
     "background": {
-      "type": "gradient",
-      "colors": [
-        "#F21D2442",
-        "#F2131830"
-      ]
+      "type": "shader",
+      "shader": "shaders/rice_mini_win.agsl",
+      "uniforms": {
+        "r1": 0.2196,
+        "g1": 0.2902,
+        "b1": 0.5255,
+        "r2": 0.7922,
+        "g2": 0.2431,
+        "b2": 0.4275
+      },
+      "fallback": "#1D2442"
     },
     "blocks": [
       {
         "type": "column",
-        "gap": 1,
+        "gap": 0,
+        "y": 7,
         "blocks": [
           {
             "type": "title",
-            "size": 14,
+            "size": 13,
             "weight": "bold",
             "color": "#F7F3FA",
             "lines": 1
@@ -5100,27 +5139,41 @@
         ]
       },
       {
+        "type": "image",
+        "image": "images/deco_sparkle_white.png",
+        "width": 16,
+        "height": 16,
+        "fit": "fit",
+        "y": 7,
+        "animate": {
+          "type": "pulse",
+          "speed": 0.9,
+          "amount": 0.7
+        }
+      },
+      {
         "type": "box",
-        "width": 38,
-        "height": 38,
+        "width": 34,
+        "height": 34,
         "padding": 0,
         "corner": 0,
         "align": "center",
+        "y": 7,
         "action": "playPause",
         "blocks": [
           {
             "type": "image",
             "image": "images/m_play.png",
-            "width": 38,
-            "height": 38,
+            "width": 34,
+            "height": 34,
             "fit": "fit",
             "when": "@paused"
           },
           {
             "type": "image",
             "image": "images/m_pause.png",
-            "width": 38,
-            "height": 38,
+            "width": 34,
+            "height": 34,
             "fit": "fit",
             "when": "@playing"
           }
@@ -5128,18 +5181,19 @@
       },
       {
         "type": "box",
-        "width": 38,
-        "height": 38,
+        "width": 34,
+        "height": 34,
         "padding": 0,
         "corner": 0,
         "align": "center",
+        "y": 7,
         "action": "next",
         "blocks": [
           {
             "type": "image",
             "image": "images/m_next.png",
-            "width": 38,
-            "height": 38,
+            "width": 34,
+            "height": 34,
             "fit": "fit"
           }
         ]

@@ -33,27 +33,16 @@ Custom **appearance/look module** cho **Mochy Music**, lấy cảm hứng từ *
 
 ---
 
-## 3. Thay đổi chính ở v1.3.0
+## 3. Thay đổi chính ở v1.4.0
 
-- **Bỏ giao diện Player thứ hai** (`starlight-vamp`) cùng 2 ảnh không còn dùng (`bg_halloween.jpg`, `lyrics_bg_vamp.webp`). Giữ lại `card_pumpkin.png` và các slide Halloween trong bộ sưu tập sticker & slideshow.
-- **Điều khiển phong cách phần mềm nghe nhạc cũ (WMP / Winamp pixel art)**:
-  - Thanh tua mới `shaders/rice_progress.agsl`: rãnh LCD lõm 3D, các ô LED phân đoạn hồng → blush, nút kéo kim loại có khe LED sáng, hàng thời gian + trạng thái `▶ PLAYING` / `❚❚ PAUSED`.
-  - Bàn phím điều khiển mới `deck_wmp.png` + `btn_shuffle_*.png`, `btn_prev.png`, `btn_play.png`, `btn_pause.png`, `btn_next.png`, `btn_repeat_*.png`.
-  - Khung LCD cho Visualizer (`viz_frame.png`) và lời bài hát gọn (`lyrics_box_slim.png`).
-  - Dock tiện ích đáy (`dock_wmp.png` + `dock_lyrics.png`, `dock_queue.png`, `dock_audio.png`, `dock_timer.png`).
-  - Đồng bộ lại nút trên `lyricsPage`, `queuePage`, `mini`, `like` và nút top bar (`btn_share.png`, `badge_status.png`, `badge_edit.png`).
-- **Sửa lỗi lệch icon lên trên**:
-  - Căn giữa toán học toàn bộ icon `ico_*.png` (đặc biệt `ico_timer.png`, `ico_back.png`, `ico_edit_lyr.png`, `ico_translate.png`) và bake icon trực tiếp vào mặt nút `btn_*.png`, `m_*.png`, `like_*.png`, `dock_*.png` theo tâm khung (không còn bị bóng đáy đẩy lệch lên trên).
-  - Thêm `"align": "center"` cho tất cả `box` và `stack` chứa icon/nút.
-- **Thêm 4 sticker mới từ `rice-images/` & sửa triệt để lỗi cắt ảnh sticker**:
-  - `sticker_headpat_pixel.png` (Pixel Art · Xoa đầu)
-  - `sticker_chibi_shy.png` (Chibi · Rụt rè đáng yêu)
-  - `sticker_jukebox.gif` (GIF động · Nhảy bên máy nhạc, đã cắt bỏ UI góc phải và tối ưu còn ~937 KB)
-  - `sticker_pixel_summer.png` (Pixel Art · Đồ bơi mùa hè)
-  - Thêm tuỳ chọn **Sticker phụ (ở giữa)** (`extraSticker`, mặc định là `jukebox`) nằm gọn trong khoảng trống giữa bìa nhạc và sticker phải.
-  - Tính kích thước từng sticker theo **đúng tỉ lệ pixel gốc** (có tính góc xoay) + đặt `"fit": "fit"` cho toàn bộ sticker/icon để không bao giờ bị crop hay tràn khung.
-  - Đưa `rice_thumbsup.gif` vào trong khung stage (trước đây tràn lên trên `-20dp`).
-- **Thêm GitHub Actions Release Workflow** (`.github/workflows/release.yml`) theo hướng dẫn của [Mochy Wiki](https://mochy.fun/wiki/#modules-types).
+- **Toàn bộ góc vuông sắc nét (0 radius)**: đặt `"corners": "square"`, `"thumbnailCornerRadius": "0"`, `"coverShape": "square"`, đưa mọi `corner` / `thumbCorner` / `buttonCorner` / `coverCorner` / `rowCorner` về `0`, và dựng lại toàn bộ khung/nút pixel (`btn_*.png`, `deck_wmp.png`, `dock_wmp.png`, `viz_frame.png`, `lyrics_box_slim.png`, `cover_sticker_frame.png`, `rice_bar.agsl`, `rice_progress.agsl`) theo góc vuông 90°.
+- **Bỏ hiệu ứng quét trắng → thay bằng hiệu ứng & icon lấp lánh**:
+  - Loại bỏ toàn bộ dải quét sáng trắng trong `rice_bar.agsl`, `rice_label.agsl`, `rice_progress.agsl`, `rice_glass.agsl`, đặt `lyrics.sweep: false` và `glass.fallback.sheen: 0`.
+  - Thêm hiệu ứng sao pixel 4 cánh nhấp nháy trong các shader + bộ icon mới `deco_sparkle_white.png`, `deco_sparkle_cluster.png` nhấp nháy quanh khung player, cạnh nút và trong mini player.
+- **Mini player giao diện cửa sổ Windows**: thêm shader `shaders/rice_mini_win.agsl` với thanh tiêu đề Windows chuyển sắc xanh → hồng, 3 nút cửa sổ `[_] [□] [×]`, viền bevel 3D vuông, sao lấp lánh và bộ nút vuông `m_play.png` / `m_pause.png` / `m_next.png`.
+- **Đổi nút yêu thích thành `UMAZING` / `UMAZED`**: `btn_umazing.png` (chưa thích) và `btn_umazed.png` (đã thích, có LED hồng và cặp sao lấp lánh).
+- **Tăng kích thước sticker**: mở rộng khung stage lên `304dp`, phóng lớn cả sticker chính (`sticker`: lên tới `~122dp` cao) lẫn sticker phụ (`extraSticker`: lên tới `~98dp` cao), vẫn giữ `"fit": "fit"` đúng tỉ lệ gốc và nằm gọn trong khung không bị cắt ảnh.
+- Kế thừa từ v1.3.0: chỉ giữ 1 giao diện player duy nhất (`midnight-rose`), bộ điều khiển retro WMP/Winamp pixel art, 4 sticker mới từ `rice-images/` (tổng 12 sticker), icon căn giữa tuyệt đối và GitHub Actions release workflow (`.github/workflows/release.yml`).
 
 ---
 
@@ -74,12 +63,12 @@ Custom **appearance/look module** cho **Mochy Music**, lấy cảm hứng từ *
 
 Repo đã có sẵn workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) tuân thủ quy chuẩn đóng gói của Mochy (`manifest.json` ở gốc zip và `< 256 KB`, tối đa 200 file, `<= 24 MB`/file, `<= 48 MB` tổng, tên file chứa `mochyymodule`, normal release không phải draft/prerelease):
 
-1. Cập nhật số `"version"` trong [`rice-shower/manifest.json`](rice-shower/manifest.json) (ví dụ `"1.3.0"`).
-2. Tạo release bằng **một trong hai cách**:
-   - **Đẩy tag**:
-     ```sh
-     git tag v1.3.0
-     git push origin v1.3.0
-     ```
-   - **Chạy thủ công**: vào tab **Actions** trên GitHub → chọn **Release Mochy Module** → bấm **Run workflow**.
-3. Workflow sẽ tự kiểm tra JSON, đường dẫn tài nguyên (phân biệt chữ hoa/thường), giới hạn dung lượng, nén `rice-shower.mochyymodule.zip` và đăng GitHub Release mới.
+1. Cập nhật số `"version"` trong [`rice-shower/manifest.json`](rice-shower/manifest.json) (ví dụ `"1.4.0"`) khi muốn tạo tag phiên bản mới.
+2. Đẩy code lên nhánh `main` (workflow sẽ **tự động chạy và tạo/cập nhật Release ngay khi push**):
+   ```sh
+   git add .
+   git commit -m "update module"
+   git push origin main
+   ```
+   *(Cũng hỗ trợ đẩy tag `v*` như `git tag v1.4.0 && git push origin v1.4.0` hoặc bấm **Run workflow** thủ công trong tab **Actions**.)*
+3. Workflow sẽ tự kiểm tra JSON, đường dẫn tài nguyên (phân biệt chữ hoa/thường), giới hạn dung lượng, nén `rice-shower.mochyymodule.zip` và đăng (hoặc cập nhật asset cho) GitHub Release tương ứng với `v<version>`.

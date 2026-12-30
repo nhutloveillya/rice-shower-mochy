@@ -1,0 +1,112 @@
+// Rice Shower — Retro Windows 98 / Y2K mini player window frame with twinkling sparkles.
+// 100% sharp square 90-degree corners, zero white sweep. GPU guard compliant.
+uniform float2 size;
+uniform float density;
+uniform float time;
+uniform float playing;
+uniform float r1; uniform float g1; uniform float b1; // titlebar blue (#384A86)
+uniform float r2; uniform float g2; uniform float b2; // titlebar rose (#CA3E6D)
+
+float starDist(float2 p, float s) {
+    float2 q = abs(p);
+    return (q.x + q.y) - s + 0.58 * min(q.x, q.y);
+}
+
+half4 main(float2 p) {
+    float d = max(density, 1.0);
+    float px = max(floor(d * 0.5 + 0.5), 1.0);
+    float W = size.x;
+    float H = size.y;
+
+    float3 ink = float3(0.071, 0.086, 0.165);       // #12162A
+    float3 body = float3(0.114, 0.141, 0.259);      // #1D2442
+    float3 hi = float3(0.56, 0.64, 0.88);           // classic 3D window light bevel
+    float3 lo = float3(0.055, 0.070, 0.135);        // dark inner shadow bevel
+    float3 cBlue = float3(r1, g1, b1);              // #384A86
+    float3 cRose = float3(r2, g2, b2);              // #CA3E6D
+    float3 cBlush = float3(0.961, 0.722, 0.800);    // #F5B8CC
+    float3 cPeri = float3(0.722, 0.773, 0.949);     // #B8C5F2
+    float3 cWhite = float3(0.969, 0.953, 0.980);    // #F7F3FA
+
+    float bdr = px;
+    float bv = px * 2.0;
+    float barH = 15.0 * d;
+
+    float3 col = body;
+    // Faint retro pixel grid inside client body
+    float cell = 8.0 * d;
+    float2 gf = abs(fract(p / cell) - 0.5);
+    float dotM = step(gf.x, 0.09) * step(gf.y, 0.09);
+    col = mix(col, cPeri, dotM * 0.07);
+
+    // Classic Windows title bar strip across top
+    float barT = bdr + bv;
+    float barB = barT + barH;
+    float inBar = step(bdr + bv, p.x) * step(p.x, W - bdr - bv) * step(barT, p.y) * step(p.y, barB);
+    float3 barGrad = mix(cBlue, cRose, clamp(p.x / max(W, 1.0), 0.0, 1.0));
+    col = mix(col, barGrad, inBar);
+
+    // Dark divider rule under the title bar
+    float divLine = step(barB, p.y) * step(p.y, barB + px * 1.5);
+    col = mix(col, ink, divLine);
+
+    // Three classic Windows pixel caption buttons [_] [□] [×] on top-right of title bar
+    float btnSz = 10.5 * d;
+    float btnGap = 2.5 * d;
+    float by0 = barT + (barH - btnSz) * 0.5;
+    float by1 = by0 + btnSz;
+    for (int i = 0; i < 3; i++) {
+        float fi = float(i);
+        float bx1 = W - bdr - bv - 3.0 * d - fi * (btnSz + btnGap);
+        float bx0 = bx1 - btnSz;
+        float inBtn = step(bx0, p.x) * step(p.x, bx1) * step(by0, p.y) * step(p.y, by1);
+        float btnOuter = inBtn * max(max(step(p.x, bx0 + px), step(bx1 - px, p.x)), max(step(p.y, by0 + px), step(by1 - px, p.y)));
+        float3 bFill = (i == 0) ? cRose : float3(0.20, 0.25, 0.45);
+        float bTL = max(step(p.y, by0 + px * 2.0), step(p.x, bx0 + px * 2.0)) * inBtn;
+        bFill = mix(bFill, hi, bTL * 0.55);
+        col = mix(col, bFill, inBtn);
+        col = mix(col, ink, btnOuter);
+
+        // Mini glyphs: i==0 close (X), i==1 max (square), i==2 min (_)
+        float2 bc = float2((bx0 + bx1) * 0.5, (by0 + by1) * 0.5);
+        float2 lp = p - bc;
+        float gMask = 0.0;
+        if (i == 2) {
+            gMask = step(abs(lp.x), 2.5 * d) * step(abs(lp.y - 2.0 * d), 0.7 * d);
+        } else if (i == 1) {
+            float oBox = step(abs(lp.x), 2.6 * d) * step(abs(lp.y), 2.4 * d);
+            float iBox = step(abs(lp.x), 1.4 * d) * step(abs(lp.y), 1.2 * d);
+            gMask = oBox * (1.0 - iBox);
+        } else {
+            float d1 = step(abs(lp.x - lp.y), 0.95 * d);
+            float d2 = step(abs(lp.x + lp.y), 0.95 * d);
+            gMask = max(d1, d2) * step(abs(lp.x), 2.5 * d) * step(abs(lp.y), 2.5 * d);
+        }
+        col = mix(col, cWhite, gMask);
+    }
+
+    // Mini status square + twinkling sparkles in the title bar
+    float sq = step(bdr + bv + 4.0 * d, p.x) * step(p.x, bdr + bv + 10.0 * d) * step(barT + 4.5 * d, p.y) * step(p.y, barT + 10.5 * d);
+    col = mix(col, mix(cPeri, cBlush, playing), sq);
+
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i);
+        float sx = W * (0.16 + fi * 0.16);
+        float sy = barT + barH * 0.5 + (mod(fi, 2.0) - 0.5) * 3.0 * d;
+        float tw = smoothstep(0.25, 0.96, 0.5 + 0.5 * sin(time * (2.6 + fi * 0.5) + fi * 1.8));
+        float sa = (1.0 - smoothstep(-0.5, 0.8, starDist(p - float2(sx, sy), (2.0 + 1.8 * tw) * d))) * tw;
+        col = mix(col, mod(fi, 2.0) < 0.5 ? cWhite : cBlush, sa * 0.92);
+    }
+
+    // Classic 3D raised Windows frame bevel around whole window
+    float isTL = max(step(p.y, bdr + bv), step(p.x, bdr + bv));
+    float isBR = max(step(H - bdr - bv, p.y), step(W - bdr - bv, p.x));
+    col = mix(col, hi, isTL * 0.85);
+    col = mix(col, lo, isBR * 0.90);
+
+    // Crisp outer square ink border
+    float outer = max(max(step(p.x, bdr), step(W - bdr, p.x)), max(step(p.y, bdr), step(H - bdr, p.y)));
+    col = mix(col, ink, outer);
+
+    return half4(half3(col), 1.0);
+}

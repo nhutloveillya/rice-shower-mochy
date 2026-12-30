@@ -1,5 +1,5 @@
-// Rice Shower — Neo-Brutalist Y2K pixel-key nav bar shell.
-// Crisp solid outline, hard offset shadow, glossy top rim, raised key wells per tab.
+// Rice Shower — Square Neo-Brutalist pixel-key nav bar shell with twinkling pixel sparkles.
+// Zero rounded corners, zero white sweep sheen. GPU-guard compliant.
 uniform float2 size;
 uniform float density;
 uniform float time;
@@ -9,70 +9,85 @@ uniform float ir; uniform float ig; uniform float ib; // ink outline/shadow (#12
 uniform float pr; uniform float pg; uniform float pb; // primary blue (#384A86)
 uniform float ar; uniform float ag; uniform float ab; // accent rose (#CA3E6D)
 
-float sdBox(float2 p, float2 b, float r) {
-    float2 q = abs(p) - b + r;
-    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+float4 over(float4 top, float4 bot) {
+    return top + bot * (1.0 - top.a);
+}
+
+float starDist(float2 p, float s) {
+    float2 q = abs(p);
+    return (q.x + q.y) - s + 0.58 * min(q.x, q.y);
 }
 
 half4 main(float2 p) {
     float d = max(density, 1.0);
+    float px = max(floor(d * 0.5 + 0.5), 1.0);
     float W = size.x;
     float H = size.y;
-    float so = 3.5 * d;
-    float2 bc = float2((W - so) * 0.5, (H - so) * 0.5);
-    float2 bh = bc;
+    float so = 3.0 * d;
+    float bw = W - so;
+    float bh = H - so;
 
     float3 body = float3(br, bg, bb);
     float3 ink = float3(ir, ig, ib);
     float3 cBlue = float3(pr, pg, pb);
     float3 cRose = float3(ar, ag, ab);
+    float3 cBlush = float3(0.961, 0.722, 0.800);
+    float3 cPeri = float3(0.722, 0.773, 0.949);
+    float3 cWhite = float3(0.969, 0.953, 0.980);
 
-    // Sweeping Y2K gradient border with gentle moving gloss sheen
-    float3 rim = mix(cBlue, cRose, smoothstep(0.1, 0.9, p.x / max(W, 1.0)));
-    float sheenX = fract(time * 0.18) * 1.5 - 0.25;
-    float sx = (p.x / max(W, 1.0) - sheenX) / 0.09;
-    float sheen = exp(-(sx * sx)) * step(0.001, time);
-    rim = mix(rim, float3(0.97, 0.95, 0.98), 0.45 * sheen);
-
-    float R = min(16.0 * d, bh.y);
-    float dSh = sdBox(p - bc - float2(so, so), bh, R);
-    float dBd = sdBox(p - bc, bh, R);
-    float aSh = 1.0 - smoothstep(-0.6, 0.6, dSh);
-    float aBd = 1.0 - smoothstep(-0.6, 0.6, dBd);
+    // Hard offset square drop shadow
+    float aSh = step(so, p.x) * step(p.x, W) * step(so, p.y) * step(p.y, H);
+    // Main square panel body
+    float aBd = step(0.0, p.x) * step(p.x, bw) * step(0.0, p.y) * step(p.y, bh);
 
     float3 col = body;
-    // Tiny scrolling pixel dot matrix across bar surface
+    // Subtle static pixel dot matrix texture
     float cell = 8.0 * d;
-    float2 gf = abs(fract((p + float2(time * 6.0 * d, 0.0)) / cell) - 0.5);
+    float2 gf = abs(fract(p / cell) - 0.5);
     float pxDot = step(gf.x, 0.11) * step(gf.y, 0.11);
-    col = mix(col, float3(0.72, 0.77, 0.95), pxDot * 0.08);
+    col = mix(col, cPeri, pxDot * 0.08);
 
-    // Crisp outer rim stroke
-    float edge = smoothstep(-3.0 * d - 0.6, -3.0 * d + 0.6, dBd);
-    col = mix(col, rim, edge);
+    // 3D raised square bevel border (top/left highlight, bottom/right dark ink)
+    float bdr = 2.0 * d;
+    float outerInk = max(max(step(p.x, px), step(bw - px, p.x)), max(step(p.y, px), step(bh - px, p.y)));
+    float tlHi = max(step(p.y, px + bdr), step(p.x, px + bdr)) * (1.0 - outerInk);
+    float brLo = max(step(bh - px - bdr, p.y), step(bw - px - bdr, p.x)) * (1.0 - outerInk);
+    col = mix(col, mix(cBlue, cRose, 0.45), tlHi * 0.75);
+    col = mix(col, ink, brLo * 0.90);
 
-    // Subtle Y2K glossy top highlight inside the border
-    float topBand = step(p.y, 11.0 * d) * (1.0 - edge);
-    col = mix(col, float3(0.97, 0.95, 0.98), topBand * 0.08);
-
-    // One recessed neo-brutalist key well per tab
+    // Square recessed pixel key wells per tab
     float n = max(tabs, 1.0);
     float pad = 7.0 * d;
-    float slot = (W - so - 2.0 * pad) / n;
-    float2 hs = float2(slot * 0.5 - 5.0 * d, bh.y - 8.0 * d);
-    float kr = 9.0 * d;
+    float slot = (bw - 2.0 * pad) / n;
+    float ky0 = 8.0 * d;
+    float ky1 = bh - 8.0 * d;
     for (int i = 0; i < 6; i++) {
         if (float(i) >= n) break;
-        float2 kc = float2(pad + (float(i) + 0.5) * slot, bc.y - 0.5 * d);
-        float dKSh = sdBox(p - kc - float2(0.0, 2.0 * d), hs, kr);
-        float aKSh = 1.0 - smoothstep(-0.6, 0.6, dKSh);
-        col = mix(col, ink, aKSh * 0.85);
-        float dK = sdBox(p - kc, hs, kr);
-        float aK = 1.0 - smoothstep(-0.6, 0.6, dK);
-        float3 kFill = float3(0.15, 0.19, 0.34);
-        col = mix(col, kFill, aK);
-        float kEdge = smoothstep(-1.6 * d - 0.5, -1.6 * d + 0.5, dK) * aK;
-        col = mix(col, float3(0.72, 0.77, 0.95), kEdge * 0.32);
+        float kx0 = pad + float(i) * slot + 4.0 * d;
+        float kx1 = pad + (float(i) + 1.0) * slot - 4.0 * d;
+        float inK = step(kx0, p.x) * step(p.x, kx1) * step(ky0, p.y) * step(p.y, ky1);
+        float kTL = max(step(p.y, ky0 + px * 1.5), step(p.x, kx0 + px * 1.5));
+        float kBR = max(step(ky1 - px * 1.5, p.y), step(kx1 - px * 1.5, p.x));
+        float3 kFill = float3(0.082, 0.106, 0.212);
+        kFill = mix(kFill, cPeri * 0.65, kBR * 0.55);
+        kFill = mix(kFill, ink, kTL * 0.85);
+        col = mix(col, kFill, inK);
+    }
+
+    // Sharp outer ink outline
+    col = mix(col, ink, outerInk);
+
+    // Twinkling 4-point pixel sparkles along bar edges (replaces white sweep!)
+    for (int i = 0; i < 6; i++) {
+        float fi = float(i);
+        float fx = (0.07 + fi * 0.172) * bw;
+        float fy = (mod(fi, 2.0) < 0.5 ? 6.5 : (bh - 6.5)) * d;
+        float pulse = 0.5 + 0.5 * sin(time * (2.3 + fi * 0.41) + fi * 1.7);
+        float blink = smoothstep(0.28, 0.96, pulse);
+        float sSize = (2.6 + 2.4 * blink) * d;
+        float sa = (1.0 - smoothstep(-0.6, 0.8, starDist(p - float2(fx, fy), sSize))) * blink * 0.95 * aBd;
+        float3 sCol = mod(fi, 3.0) < 0.5 ? cWhite : (mod(fi, 3.0) < 1.5 ? cBlush : cPeri);
+        col = mix(col, sCol, sa);
     }
 
     float3 outCol = mix(ink, col, aBd);
