@@ -33,16 +33,13 @@ Custom **appearance/look module** cho **Mochy Music**, lấy cảm hứng từ *
 
 ---
 
-## 3. Thay đổi chính ở v1.4.0
+## 3. Thay đổi chính ở v1.5.0
 
-- **Toàn bộ góc vuông sắc nét (0 radius)**: đặt `"corners": "square"`, `"thumbnailCornerRadius": "0"`, `"coverShape": "square"`, đưa mọi `corner` / `thumbCorner` / `buttonCorner` / `coverCorner` / `rowCorner` về `0`, và dựng lại toàn bộ khung/nút pixel (`btn_*.png`, `deck_wmp.png`, `dock_wmp.png`, `viz_frame.png`, `lyrics_box_slim.png`, `cover_sticker_frame.png`, `rice_bar.agsl`, `rice_progress.agsl`) theo góc vuông 90°.
-- **Bỏ hiệu ứng quét trắng → thay bằng hiệu ứng & icon lấp lánh**:
-  - Loại bỏ toàn bộ dải quét sáng trắng trong `rice_bar.agsl`, `rice_label.agsl`, `rice_progress.agsl`, `rice_glass.agsl`, đặt `lyrics.sweep: false` và `glass.fallback.sheen: 0`.
-  - Thêm hiệu ứng sao pixel 4 cánh nhấp nháy trong các shader + bộ icon mới `deco_sparkle_white.png`, `deco_sparkle_cluster.png` nhấp nháy quanh khung player, cạnh nút và trong mini player.
-- **Mini player giao diện cửa sổ Windows**: thêm shader `shaders/rice_mini_win.agsl` với thanh tiêu đề Windows chuyển sắc xanh → hồng, 3 nút cửa sổ `[_] [□] [×]`, viền bevel 3D vuông, sao lấp lánh và bộ nút vuông `m_play.png` / `m_pause.png` / `m_next.png`.
-- **Đổi nút yêu thích thành `UMAZING` / `UMAZED`**: `btn_umazing.png` (chưa thích) và `btn_umazed.png` (đã thích, có LED hồng và cặp sao lấp lánh).
-- **Tăng kích thước sticker**: mở rộng khung stage lên `304dp`, phóng lớn cả sticker chính (`sticker`: lên tới `~122dp` cao) lẫn sticker phụ (`extraSticker`: lên tới `~98dp` cao), vẫn giữ `"fit": "fit"` đúng tỉ lệ gốc và nằm gọn trong khung không bị cắt ảnh.
-- Kế thừa từ v1.3.0: chỉ giữ 1 giao diện player duy nhất (`midnight-rose`), bộ điều khiển retro WMP/Winamp pixel art, 4 sticker mới từ `rice-images/` (tổng 12 sticker), icon căn giữa tuyệt đối và GitHub Actions release workflow (`.github/workflows/release.yml`).
+- **Khung thông tin bài hát kiểu cửa sổ Windows Terminal (`images/term_info.png`)**:
+  - Gom tên bài hát, nghệ sĩ, định dạng (`{codec}`), thông số file (`{bits}bit · {khz}kHz` hoặc `{khz}kHz · {kbps}kbps`), chất lượng (`{quality}`), `{size}`/`{album}` và nút **`UMAZING` / `UMAZED`** vào chung 1 cửa sổ terminal `>_ TRACK_INFO.EXE` có thanh tiêu đề Windows xanh → hồng, 3 nút `[_] [□] [×]` và sao pixel lấp lánh.
+  - Phần **tên bài hát** chiếm trọn chiều rộng terminal với cỡ chữ lớn (`22sp` bold + bóng hồng nổi bật) kèm dấu nhắc `>`.
+- **Đưa mini player về lại như cũ** (`height: 60`, `side: 16`, `padding: 8`, nền gradient `#F21D2442 → #F2131830`, nút `m_play/pause/next` `38×38`) và gỡ shader thừa `rice_mini_win.agsl` vì Mochy không cho chỉnh bo góc của mini player.
+- Kế thừa từ v1.4.0 & v1.3.0: góc vuông hoàn toàn (`corners: "square"`, `corner: 0`), hiệu ứng & icon lấp lánh (bỏ quét trắng), điều khiển retro WMP/Winamp pixel art, 12 sticker lớn không cắt ảnh, 1 giao diện player duy nhất (`midnight-rose`) và workflow tự động release khi push lên `main`.
 
 ---
 
@@ -63,7 +60,7 @@ Custom **appearance/look module** cho **Mochy Music**, lấy cảm hứng từ *
 
 Repo đã có sẵn workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) tuân thủ quy chuẩn đóng gói của Mochy (`manifest.json` ở gốc zip và `< 256 KB`, tối đa 200 file, `<= 24 MB`/file, `<= 48 MB` tổng, tên file chứa `mochyymodule`, normal release không phải draft/prerelease):
 
-1. Cập nhật số `"version"` trong [`rice-shower/manifest.json`](rice-shower/manifest.json) (ví dụ `"1.4.0"`) khi muốn tạo tag phiên bản mới.
+1. Cập nhật số `"version"` trong [`rice-shower/manifest.json`](rice-shower/manifest.json) (ví dụ `"1.5.0"`) khi muốn tạo tag phiên bản mới.
 2. Đẩy code lên nhánh `main` (workflow sẽ **tự động chạy và tạo/cập nhật Release ngay khi push**):
    ```sh
    git add .
